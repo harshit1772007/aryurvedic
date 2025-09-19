@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arogya – Ayurveda Nutrition</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <style>
+    :root {
+      --green: #A8BBA3;
+      --cream: #F7F4EA;
+      --beige: #EBD9D1;
+      --brown: #BB7C4C;
+      --shadow: rgba(168,187,163,0.1);
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--cream);
+      color: #233125;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: var(--green); 
+      padding: 1.4rem 2rem;
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+    }
+    .logo {
+      font-size: 2rem; 
+      font-weight: bold; 
+      color: var(--brown);
+      letter-spacing: 1px;
+    }
+    nav {
+      flex: 1; 
+      margin-left: 3rem;
+    }
+    nav a {
+      text-decoration: none; 
+      color: #23422b;
+      font-weight: 600; 
+      margin: 0 1.2rem;
+    }
+    .signin-btn {
+      background: var(--brown); 
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 0.6rem 1.3rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .hero-flex {
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      background: var(--green); 
+      padding: 2rem 2rem 1.5rem 2rem; 
+      border-bottom: 6px solid var(--beige);
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      flex: 1 1 320px;
+      text-align: left;
+      min-width: 270px;
+    }
+    .hero-text h1 {
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+      color: var(--brown);
+      font-family: 'Georgia', serif;
+      font-weight:700;
+    }
+    .hero-text p {
+      font-size: 1.06rem;
+      margin-bottom: 1.3rem;
+      color: #23422b;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+    .cta-btn {
+      background: var(--brown);
+      color: var(--cream);
+      border: none;
+      padding: 1rem 2.1rem;
+      border-radius: 7px;
+      font-size: 1.06rem;
+      cursor: pointer;
+      margin-top: 0.6rem;
+    }
+    .hero-img {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+    }
+    .hero-img img {
+      width: 190px;
+      height: 190px;
+      border-radius: 100px;
+      background: var(--beige);
+      box-shadow: 0 6px 24px var(--shadow);
+      object-fit: cover;
+      border: 4px solid var(--beige);
+    }
+    .main {
+      margin: 2.4rem auto;
+      max-width: 1200px;
+      padding: 0 1rem;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.7rem;
+      margin-bottom: 2.2rem;
+    }
+    .feature-card {
+      background: var(--beige);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px var(--shadow);
+      padding: 1.3rem 1.2rem;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .feature-card img {
+      width: 58px;
+      height: 58px;
+      margin-bottom: 0.7rem;
+      display: block;
+      border-radius: 50%;
+      background: var(--cream);
+    }
+    .feature-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 0.3rem;
+      text-align: center;
+    }
+    .feature-card div:last-child {
+      text-align: center;
+    }
+    .about {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 1.6rem 1rem;
+      box-shadow: 0 2px 6px var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .about h2 {
+      color: var(--brown);
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+    .faq {
+      background: var(--cream);
+      border-radius: 8px;
+      padding: 1.4rem 1rem;
+      box-shadow: 0 2px 6px var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .faq h2 {
+      color: var(--brown);
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+    }
+    .faq-list dt {
+      margin: 0.92rem 0 0.18rem 0;
+      font-weight: 600;
+      color: #233125;
+    }
+    .faq-list dd {
+      margin: 0 0 1rem 1.2rem;
+      color: #655a4c;
+    }
+    .testimonials, .contact {
+      background: var(--beige);
+      border-radius: 8px;
+      padding: 1.1rem 1.1rem;
+      box-shadow: 0 2px 6px var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .testimonials h2, .contact h2 {
+      color: var(--brown);
+      font-size: 1.23rem;
+      margin-bottom: 0.8rem;
+    }
+    .testimonial {
+      font-style: italic;
+      font-size:1.03rem;
+      margin-bottom: 1rem;
+      background: var(--cream);
+      border-left: 4px solid var(--brown);
+      padding: 1rem 1.3rem;
+      border-radius: 7px;
+      color: #233125;
+    }
+    .testimonial strong {
+      color: var(--brown);
+    }
+    .contact-info {
+      margin-bottom: 1.1rem;
+    }
+    footer {
+      text-align: center;
+      background: var(--beige);
+      padding: 1rem 0;
+      color: #655a4c;
+      font-size: 1rem;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    @media (max-width: 900px) {
+      .hero-flex { flex-direction: column; gap: 0; }
+      .hero-img { margin-top: 2rem; }
+    }
+    @media (max-width: 700px) {
+      header { flex-direction: column; gap: 1rem; }
+      nav { margin-top: 0.8rem; }
+      .main { padding: 0 0.2rem; }
+      .features { grid-template-columns: 1fr; gap: 1rem; }
+      .hero-img img { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AROGYA</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#about">Ayurveda</a>
+      <a href="#faq">FAQ</a>
+      <a href="#consult">Consult</a>
+      <a href="#records">Records</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="signin-btn">Sign In</button>
+  </header>
+
+  <!-- Hero Section with intro left, image right -->
+  <section class="hero-flex">
+    <div class="hero-text">
+      <h1>Welcome to Arogya – Your Partner in Ayurveda-Focused Nutrition</h1>
+      <p>
+        Arogya helps you assess your prakriti, analyze your diet, and create personalized nutrition plans.<br>
+        With nutrient insights, disease-specific solutions, and easy practice management, Arogya makes it simple to deliver authentic, holistic care while improving client outcomes.
+      </p>
+      <button class="cta-btn">Get Your Personalized Plan</button>
+    </div>
+    <div class="hero-img">
+      <img src="8.jpg" alt="Nature Symbol">
+    </div>
+  </section>
+
+  <div class="main">
+    <!-- Features Section -->
+    <section id="features">
+      <div class="features">
+        <div class="feature-card">
+          <img src="4.jpg" alt="Dosha">
+          <div class="feature-title">Enter Dosha/Concern</div>
+          <div>Start your journey to balance by entering your individual concerns or dosha type.</div>
+        </div>
+        <div class="feature-card">
+          <img src="5.jpg" alt="Diet Plan">
+          <div class="feature-title">Check Diet Plan</div>
+          <div>Answer a few quick questions and let Arogya analyze your diet. Instantly get personalized Ayurvedic nutrition insights and tailored food choices to support balance and healing.</div>
+        </div>
+        <div class="feature-card">
+          <img src="2.jpg" alt="Contact Doc">
+          <div class="feature-title">Contact Doc</div>
+          <div>Connect instantly with certified Ayurvedic doctors via video, voice, or chat for expert wellness guidance.</div>
+        </div>
+        <div class="feature-card">
+          <img src="1.jpg" alt="Reminder">
+          <div class="feature-title">Reminder + Schedule + Record</div>
+          <div>Set reminders, schedule appointments, and keep all your records organized to stay consistent with your Ayurvedic care plan.</div>
+        </div>
+        <div class="feature-card">
+          <img src="3.jpg" alt="Maintain Record">
+          <div class="feature-title">Maintain Record</div>
+          <div>Easily store and manage all health data, track diet, treatments, progress, and consultations securely.</div>
+        </div>
+        <div class="feature-card">
+          <img src="6.jpg" alt="Customized Diet">
+          <div class="feature-title">Customized Diet</div>
+          <div>Receive a personalized Ayurvedic diet plan tailored to your body type, lifestyle, and health goals.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <h2>Understanding Prakriti & Doshas</h2>
+      <p>In Ayurveda, prakriti refers to your unique body constitution, formed by the balance of three doshas: Vata, Pitta, and Kapha. This shapes your physical, mental, and emotional traits.</p>
+      <p><em>Enter your dosha or concern to begin your journey to balance!</em></p>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+      <h2>FAQs</h2>
+      <dl class="faq-list">
+        <dt>Is my personal health data secure and private?</dt>
+        <dd>Yes, all user data is encrypted and stored securely.</dd>
+        <dt>Are recommendations suitable for people with chronic illnesses?</dt>
+        <dd>Yes, Arogya’s insights are adaptable for those with chronic conditions.</dd>
+        <dt>How accurate is the nutrient analysis?</dt>
+        <dd>Our analysis uses scientifically-backed methods, but always consult certified practitioners.</dd>
+        <dt>Can I consult an Ayurvedic doctor through the platform?</dt>
+        <dd>Yes, connect instantly via video, voice, or chat.</dd>
+        <dt>How do I start creating a personalized diet plan?</dt>
+        <dd>Click "Get Your Personalized Plan" and follow the guided steps.</dd>
+        <dt>Can I set reminders for medicines or meals?</dt>
+        <dd>Yes, with the built-in scheduler and reminder tool.</dd>
+        <dt>Can I follow the plan with food allergies?</dt>
+        <dd>Absolutely, Arogya supports dietary restrictions and allergies.</dd>
+      </dl>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+      <h2>What Our Users Say</h2>
+      <div class="testimonial">"Arogya helped me understand my prakriti and design a diet that keeps me energized and balanced every day." <strong>– Priya S.</strong></div>
+      <div class="testimonial">"Connecting with an Ayurvedic doctor through video calls and getting instant support made my journey smooth and reassuring." <strong>– Ananya R.</strong></div>
+      <div class="testimonial">"As a busy professional, Arogya simplified my diet choices and improved my overall well-being." <strong>– Rohan K.</strong></div>
+    </section>
+
+    <!-- Contact / Share Section -->
+    <section id="contact" class="contact">
+      <h2>Contact & Share</h2>
+      <div class="contact-info">
+        <strong>Contact Doc:</strong> Chat or consult via WhatsApp, video, or voice.<br>
+        <strong>Share:</strong> Share your journey or plans with friends via WhatsApp.
+      </div>
+    </section>
+  </div>
+  
+  <footer>
+    Arogya &copy; 2025 &middot; Authentic Ayurveda, Simplified.
+  </footer>
+</body>
+</html>
